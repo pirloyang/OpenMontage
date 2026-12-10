@@ -60,6 +60,9 @@ class PixabayVideoSource:
             "per_page": max(3, min(filters.per_page, 200)),
             "page": max(1, filters.page),
             "safesearch": "true",
+            # Real-footage only: Pixabay files AI/cartoon clips as "animation",
+            # which pollutes documentary retrieval.
+            "video_type": "film",
         }
         if filters.min_duration is not None:
             params["min_duration"] = int(filters.min_duration)

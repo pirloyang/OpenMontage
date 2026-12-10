@@ -213,9 +213,18 @@ projects/<project-name>/
 │   ├── audio/          # Narration segments + final mix (MP3/WAV)
 │   ├── music/          # Background music track (MP3)
 │   └── subtitles.srt   # Generated subtitles
-└── renders/
-    └── final.mp4       # Final rendered video (the deliverable)
+├── renders/
+│   └── final.mp4       # Final rendered video (the deliverable)
+├── article/            # 公众号图文素材（成片定稿后同步生成）
+│   ├── wechat_article.html
+│   ├── wechat_article.md
+│   ├── wechat_publish.md
+│   └── images/         # 封面 2.35:1 / 1:1 + 正文配图
 ```
+
+Also write `publish.json` (short title, description, hashtags, pinned comment) once the
+final cut is approved. **The publishing package is part of delivery** — never end a
+production with only the MP4. See `skills/creative/short-form.md` → "Publish Package".
 
 **Naming convention**: Use kebab-case derived from the video title (e.g., `hidden-math-of-nature`, `how-music-rewires-brain`).
 

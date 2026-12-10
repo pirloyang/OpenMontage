@@ -6,6 +6,22 @@ Use the `subtitle_gen` tool to convert transcript data (from `transcriber`)
 into properly timed subtitle files. This skill covers timing strategy,
 formatting, and readability for both vertical and horizontal video.
 
+## Default Policy — Voiceover Always Ships With Captions
+
+**Any composition with spoken narration (TTS, cloned voice, recorded VO) must ship
+burned-in captions aligned to the voice track. This is the default, not an option —
+do not wait for the user to ask.**
+
+Only two exceptions:
+
+1. The user explicitly says "no subtitles".
+2. A scene shows the exact same sentence as its hero title — that title IS the
+   caption for that scene. Log the exception in the scene plan instead of
+   duplicating the text.
+
+For hand-authored (atelier / bespoke) compositions that never call `subtitle_gen`,
+follow "Hand-authored compositions" below.
+
 ## Tool
 
 | Tool | Capability |
@@ -93,8 +109,36 @@ The `subtitle_gen` tool groups words respecting `max_words_per_cue` and
 `max_chars_per_line`. When word timestamps are unavailable, it falls back
 to segment-level timing with even distribution.
 
+## Hand-authored compositions (Remotion / HyperFrames, no `subtitle_gen`)
+
+Hand-authored pieces have no transcript to feed `subtitle_gen`, so derive cues from
+the VO script plus each scene's **measured audio duration**:
+
+1. Measure every VO file with `ffprobe` — never use the scene/slot duration as the
+   speech length (VO is usually shorter than its slot).
+2. Chunk the script by punctuation (`，。；？！、`) — max ~18–20 Chinese characters
+   or 8 English words per cue, one line only.
+3. Allocate cue durations proportional to character count across
+   `[voStart + 0.08s, voEnd - 0.18s]`, so the last cue always ends before the voice.
+4. Render the caption component **inside that scene's `<Sequence>`** — `useCurrentFrame()`
+   is scene-local there. Never compute cue timing from the global frame number.
+5. Put captions in a fixed safe band: 1080×1920 → `bottom: 300–420px` (y ≈ 1400–1520),
+   single line, with a solid/outlined background chip for contrast. Keep clear of
+   platform UI (bottom 300px) and of lower-thirds/progress bars.
+6. Captions must not outlive their VO: when speech ends, the caption disappears even
+   though the scene continues.
+
+### Sync verification (mandatory)
+
+- `silencedetect` on the final mix → every VO onset within ±0.2s of its scene start.
+- Per scene: last cue end ≤ VO end, not scene end.
+- Contact sheet: sample 3 frames per cue; captions visible whenever speech is present.
+- If a cue is missing at a sampled frame, check that the VO file was regenerated under
+  a new versioned filename — stale TTS caches are the usual cause.
+
 ## Quality Checklist
 
+- [ ] Every scene with VO has burned-in captions (policy default, not opt-in)
 - [ ] Every spoken word appears in a subtitle cue
 - [ ] No cue exceeds the character limit for the target format
 - [ ] Subtitles are in the bottom 20% of frame — never covering the face

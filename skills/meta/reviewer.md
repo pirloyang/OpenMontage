@@ -139,7 +139,13 @@ Structure your review as:
 | assets | File existence, style consistency, budget adherence |
 | edit | Timeline coverage, audio sync, subtitle presence, delivery promise compliance |
 | compose | Playability, duration accuracy, audio quality, pre-compose validation pass |
-| publish | SEO quality, metadata completeness, export packaging |
+| publish | SEO quality, metadata completeness, export packaging, paste-ready `publish.json` present (short title ≤16 chars + 3 options, description with **scenario + question + one thesis sentence, no model-name/benchmark dump**, 5–8 hashtags), 公众号图文包 present (3 titles, ≤120-char digest, 2.35:1 + 1:1 covers, 4–6 caption-free body stills) |
+
+**GitHub / 开源项目视频额外检查：**
+
+- 是否有真实仓库首页截图（不是生成图/文字卡）？
+- 是否有仓库名特写和 Star 特写各一次？
+- 画面 Star 数、口播、文案是否三者一致？
 
 ## Reference Alignment Review
 
@@ -344,7 +350,8 @@ The templated→atelier inversion (`AGENT_GUIDE.md` → "Composition Authoring M
    - *Is the signature device present in **most** beats?* (yes ⇒ CRITICAL — see hero-component-spine above; signature is meant to be scarce)
    This check cannot be skipped silently; absence of a recorded scene-by-scene inventory is itself **CRITICAL** ("scene_distinctness inventory not recorded").
 5. **Captions / on-screen text dedup (mandatory check).** Compare the active caption text to any on-screen text rendered in the same time window:
-   - If they are the same content (caption echoes the scene's title/headline that the narration is already reading aloud): **CRITICAL** — "Caption duplicates on-screen text at {t}s ('{text}'). Decide once per piece whether captions add meaning (numbers, names, translations) or are accessibility subtitles; do not do both for the same line. Either clear `captions=[]` for these scenes or remove the redundant on-screen SerifLine."
+   - Captions are mandatory whenever there is VO. If a caption echoes the scene's title/headline that narration reads aloud: **CRITICAL** — "Caption duplicates on-screen text at {t}s ('{text}'). Keep the caption (accessibility default) and change or remove the redundant on-screen line; only a pure title-card scene may treat its hero title as the caption."
+   - If a scene with VO has no captions at all: **CRITICAL** — "Missing burned-in captions at {t}s despite narration; captions are on by default unless the user opted out."
 6. **Distinctness review (human-judged, mandatory).** Before approving the render, the reviewer must explicitly answer in the review record:
    - *"Could this video be any other product's video?"* (yes ⇒ CRITICAL, re-author art direction)
    - *"Does its visual language reuse a look from a prior piece I've made?"* (yes ⇒ CRITICAL, re-author)

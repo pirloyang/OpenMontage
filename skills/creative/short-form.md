@@ -196,10 +196,97 @@ When building short-form content:
 
 1. **Set output resolution to 1080x1920** (9:16) in the compose stage
 2. **Keep all text within 900x1400px safe zone** — centered in frame
-3. **Captions are mandatory** — use `subtitle_gen` with word-by-word timing
+3. **Captions are mandatory** — with `subtitle_gen` + word-level timing, or for hand-authored
+   compositions, burned-in cues timed to each VO file (see `skills/core/subtitle-sync.md`)
 4. **Hook in frame 1** — text overlay + voice starts immediately, no intro
 5. **Visual change every 1-3 seconds** — use quick cuts, zooms, text pops
 6. **Voiceover at 180-200 WPM** — faster than long-form
 7. **Music starts immediately** — set `music_gen` to energetic BPM (110-140)
 8. **Target 15-30 seconds** for maximum completion rate
 9. **Test on phone** — view at actual mobile size before publishing
+
+## GitHub 项目视频（开源项目栏目）
+
+When the subject is a GitHub repo, the opening must prove it is a real project, not a mockup:
+
+1. **Real homepage screenshot** — 1.5–2s of the actual repo page, with repo name, description, star/fork, language, and license visible. No generated mock, no text-only card.
+2. **Repo name close-up** — push in / highlight the `owner/repo` line for 1–1.5s; the name should occupy 50–70% of the frame width. Keep enough page UI around it so it still reads as a real screenshot.
+3. **Star close-up** — push in / highlight the star count for 1–1.5s; the on-screen number must match the voiceover and the final copy.
+4. **Order** — homepage wide (1.5–2s) → repo name close-up (1–1.5s) → star close-up (1–1.5s) → content. Do not open with a data card or an abstract title.
+5. **One pass only** — show the name and star once each; do not repeat the same repo card every 10 seconds.
+6. **If the star count changes during production** — update the screenshot and all copy; never animate a count-up that ends on a different number.
+
+**Checklist (video):**
+
+- [ ] Real repo homepage screenshot, not a generated mock
+- [ ] Repo name close-up
+- [ ] Star close-up
+- [ ] Star count matches across screenshot, VO, and copy
+
+## Publish Package (Auto, After Final Cut)
+
+**Trigger:** the moment the final cut is approved. Do not wait to be asked — generate the
+publishing package so the user can paste it straight into 视频号 / Reels / TikTok / Shorts.
+
+Write it to `publish.json` **and** print a paste-ready block in chat.
+
+| Field | Spec |
+|-------|------|
+| `short_title` | 1 primary + 2 alternates, ≤16 Chinese characters (视频号 limit); concrete benefit, no clickbait |
+| `description` | 2–3 short paragraphs, **≤120 Chinese characters preferred (hard cap 200)**; formula = **scenario + question + one thesis sentence** (+ optional CTA). The thesis must be a judgment the viewer can remember (e.g. "不选最强大的，只选最合适的"). Do not name models or cite benchmark numbers by default — those belong in the video/article. Create curiosity; do not spoil the conclusion. |
+| `hashtags` | 5–8, ordered broad → niche (e.g. `#AI视频 #Agent #自动剪辑 #开源`) |
+| `pinned_comment` | one question inviting the audience to request the next topic |
+| `cover_text` | only when the cover is not already composed; ≤12 characters |
+
+**Copy rules**
+
+- Sell the outcome, not the tech: "不充会员 / 不手动剪一下午 / Agent 自己完成" beats "AI 很强大".
+- 描述只做三件事：点名场景、提出一个问题、给一句可记住的判断。默认不出现模型名、跑分和部署参数；细节留给视频和公众号长文。
+- Every number must match the final render (duration, star count, production lines, tools).
+- Brand-free cut ⇒ no project name, no repo URL, no QR reference anywhere in the copy.
+  Branded cut ⇒ project name and repo allowed.
+- No external links in the description; if a link is unavoidable, put it in the pinned comment only.
+- Keep the short title free of the account name and platform-banned words.
+- 视频号 cover should be uploaded at 3:4 (1080×1440); a 9:16 first frame gets cropped.
+
+**Checklist**
+
+- [ ] 3 short-title options, each ≤16 characters
+- [ ] First 2 description lines survive as a standalone hook
+- [ ] 描述 = 场景 + 问题 + 一句判断；默认无模型名/跑分
+- [ ] 5–8 hashtags, no duplicates
+- [ ] Every number verified against the final file
+- [ ] Brand policy respected (branded vs brand-free)
+- [ ] 公众号图文包已生成：3 个标题、≤120 字摘要、2.35:1 + 1:1 封面、4–6 张无字幕正文图
+
+### 公众号图文（同步生成）
+
+The same final cut also ships as a WeChat Official Account article. Generate it in the same
+pass — do not wait for a separate request. Put everything under `projects/<id>/article/`.
+
+**Deliverables**
+
+| File | Content |
+|------|---------|
+| `article/wechat_article.html` | Paste-ready body with inline styles; open in a browser, select all, paste into the 公众号 editor |
+| `article/wechat_article.md` | Plain-text source for editing |
+| `article/images/cover_wechat_235.jpg` | Headline cover 2.35:1 (1080×460); use a clean film still, no burned captions |
+| `article/images/cover_wechat_1x1.jpg` | Share/second-item cover 1:1 (800×800) |
+| `article/images/img_0N_*.jpg` | 4–6 body stills, 720px wide, each grabbed at a moment **after its VO ends** so no subtitle is baked in |
+| `article/wechat_publish.md` | 3 title options, digest ≤120 chars, cover paths, publishing settings, interaction plan |
+
+**Article structure**
+
+1. 痛点 (the afternoon of manual work) → 2. 转折 (hand it to the Agent) → 3. 它怎么工作
+(六步流水线) → 4. 成片展示 (stills with captions) → 5. 能力清单 (production lines / tools)
+→ 6. 门槛 (open source, no subscription) → 7. 互动 (视频号 + 后台关键词)
+
+**Rules**
+
+- Title ≤24 characters recommended (hard limit 64); digest ≤120 characters.
+- First paragraph must survive as a standalone hook; no external links — use
+  "后台回复「关键词」" for links/downloads.
+- Body numbers must match the final render; brand policy matches the video (brand-free
+  article ⇒ no project name, no repo URL).
+- Stills must be real frames from the approved final cut, not the raw source assets.
+- Keep images at 720px wide; 公众号 re-uploads them, so no hotlinks.

@@ -153,13 +153,12 @@ Recurring mechanics that bite if you don't know them:
   Every timeline must be `gsap.timeline({ paused: true })` and registered as
   `window.__timelines["<composition-id>"]`. Use stable `id` attributes on clips and on
   GSAP targets — `nth-of-type` selectors are flaky at validate time.
-- **Captions vs on-screen text — pick one role, never both for the same content.** Decide
-  once per piece, before authoring: are captions adding meaning the spoken words can't carry
-  (a number, a name, a translation, a quote attribution), OR are they accessibility subtitles
-  echoing the narration? If your scene already displays a SerifLine that reads the script
-  verbatim, do NOT also emit an auto-caption with the same text — the doubled phrase looks
-  amateurish even when the rest of the scene is beautiful. Empty `captions=[]` in props, or
-  scope captions only to scenes where the on-screen text differs from what's being said.
+- **Captions are ON by default whenever there is spoken VO.** Burn in subtitles aligned
+  to each scene's voice track (see `skills/core/subtitle-sync.md` → "Hand-authored
+  compositions"). Do not ship a narrated piece without captions unless the user opts out.
+  The one allowed exception: a scene whose hero title is the exact sentence being
+  narrated — that title is the caption for that scene; note it in the scene plan instead
+  of duplicating the text.
 
 ### 5. Render through the runtime-appropriate bespoke path
 Bespoke compositions are **throwaway and project-local** — they never enter any shared registry.
