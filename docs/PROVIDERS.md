@@ -107,7 +107,9 @@ OPENAI_API_KEY=              # OpenAI TTS + GPT Image 2 images
 XAI_API_KEY=                 # xAI Grok image generation/editing + Grok video generation
 DOUBAO_SPEECH_API_KEY=       # Volcengine Doubao Speech TTS (strong Mandarin narration)
 DOUBAO_SPEECH_VOICE_TYPE=    # Default Doubao speaker/voice type
-DASHSCOPE_API_KEY=           # Alibaba DashScope (Qwen image gen, TTS, ASR with word timestamps)
+DASHSCOPE_API_KEY=           # Alibaba DashScope (Qwen image gen, Qwen/CosyVoice TTS, ASR with word timestamps)
+DASHSCOPE_TTS_MODEL=         # Optional DashScope TTS default (e.g. cosyvoice-v2)
+DASHSCOPE_TTS_VOICE=         # Optional DashScope TTS default voice name or cloned voice ID
 
 # AZURE AI SPEECH (optional cloud STT + TTS; one key unlocks both directions)
 AZURE_SPEECH_KEY=            # Azure AI Speech — azure_stt (Fast Transcription) + azure_tts (neural narration)
@@ -317,12 +319,12 @@ Official references: [Seedance model list](https://www.volcengine.com/docs/82379
 
 ---
 
-### Alibaba DashScope — Qwen Image + TTS + ASR
+### Alibaba DashScope — Qwen Image + Qwen/CosyVoice TTS + ASR
 
-> **Best for Chinese-language production.** One key unlocks Qwen-Image generation, Qwen-TTS Mandarin narration, and Qwen-ASR with word-level timestamps — the only DashScope path that provides word-level granularity for subtitle alignment.
+> **Best for Chinese-language production.** One key unlocks Qwen-Image generation, Qwen-TTS or CosyVoice v2 narration (including cloned voices), and Qwen-ASR with word-level timestamps — the only DashScope path that provides word-level granularity for subtitle alignment.
 
 **Tools unlocked:** `dashscope_image`, `dashscope_tts`, `dashscope_asr`
-**Env var:** `DASHSCOPE_API_KEY`
+**Env vars:** `DASHSCOPE_API_KEY` (required), `DASHSCOPE_TTS_MODEL` / `DASHSCOPE_TTS_VOICE` (optional TTS defaults)
 
 #### Setup
 
@@ -330,17 +332,21 @@ Official references: [Seedance model list](https://www.volcengine.com/docs/82379
 2. Create an Alibaba Cloud account if you don't have one
 3. Generate an API key in the DashScope console
 4. Add to `.env`: `DASHSCOPE_API_KEY=sk-...`
+5. Optional: set `DASHSCOPE_TTS_MODEL=cosyvoice-v2` and `DASHSCOPE_TTS_VOICE=<voice ID>` to make a cloned CosyVoice v2 voice the default.
 
 #### What it's best for
 
 - Chinese-language image generation with strong prompt understanding (Qwen-Image)
 - Natural Mandarin narration (Qwen-TTS, Cherry voice)
+- Pre-cloned CosyVoice v2 narration via the exact cloned voice ID
 - Word-level timestamp transcription for subtitle alignment (Qwen-ASR filetrans)
 - Replacing the broken `whisperx` slot for ASR
 
 #### API notes
 
 DashScope's `/compatible-mode/v1/` only supports `/chat/completions` and `/embeddings`. Image gen, TTS, and ASR all use DashScope-native endpoints with nested `{model, input, parameters}` request shape — not OpenAI-compatible paths.
+
+CosyVoice models use a separate endpoint: `POST https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer` with `{model, input: {text, voice, format, sample_rate}}`. A cloned voice ID only works with the model used at clone time (e.g. `cosyvoice-v2`). Qwen-TTS keeps the multimodal-generation endpoint.
 
 The ASR tool (`qwen3-asr-flash-filetrans`) uses an async submit-poll pattern. Audio must be at a publicly accessible URL (local files are not supported). Word timestamps are in milliseconds, normalized to seconds by the tool.
 
@@ -350,6 +356,7 @@ The ASR tool (`qwen3-asr-flash-filetrans`) uses an async submit-poll pattern. Au
 |------|-------|
 | `qwen-image-2.0-pro` | ~$0.02 per image (check console for current rates) |
 | `qwen3-tts-flash` | ~$0.000015 per character |
+| `cosyvoice-v2` | ~$0.000015 per character (check console) |
 | `qwen3-asr-flash-filetrans` | Per-minute billing (check console) |
 
 ---

@@ -1,6 +1,6 @@
 ---
 name: dashscope
-description: DashScope (Alibaba Cloud Bailian / 阿里云百炼) integration — image generation (qwen-image-2.0-pro), text-to-speech (qwen3-tts-flash), and ASR with word-level timestamps (qwen3-asr-flash-filetrans). Use when generating images via Qwen-Image, narrating via Qwen-TTS, or transcribing with word-level timestamps via Qwen-ASR.
+description: DashScope (Alibaba Cloud Bailian / 阿里云百炼) integration — image generation (qwen-image-2.0-pro), text-to-speech (qwen3-tts-flash and CosyVoice v2 including cloned voice IDs), and ASR with word-level timestamps (qwen3-asr-flash-filetrans). Use when generating images via Qwen-Image, narrating via Qwen-TTS or a cloned CosyVoice voice, or transcribing with word-level timestamps via Qwen-ASR.
 ---
 
 # DashScope
@@ -26,15 +26,29 @@ POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/g
 
 ### Text-to-Speech
 
+**Qwen-TTS** uses the same multimodal-generation endpoint as image gen:
+
 ```text
 POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation
 ```
 
-Same endpoint as image gen, different body.
-
 - Model: `qwen3-tts-flash` (default), `qwen3-tts-instruct-flash`, `qwen-tts-2025-05-22`
 - Body: `{model, input: {text, voice: "Cherry", language_type: "Auto"}}`
 - Response: `output.audio.url` (WAV, valid ~24h) — must download separately
+
+**CosyVoice** (including cloned voice IDs) uses a different endpoint:
+
+```text
+POST https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer
+```
+
+- Model: `cosyvoice-v2` — must match the model used when the voice was cloned
+- Body: `{model, input: {text, voice: "<voice ID>", format: "mp3", sample_rate: 22050}}`
+- Cloned IDs look like `cosyvoice-v2-xzv-...`; a voice ID only works with its matching model
+- `format`: `mp3` (default), `pcm`, `wav`, `opus`
+- Response: `output.audio.url` + `usage.characters` — must download separately
+- Set `DASHSCOPE_TTS_MODEL=cosyvoice-v2` and `DASHSCOPE_TTS_VOICE=<clone ID>` to make
+  CosyVoice the default for `dashscope_tts`
 
 ### ASR with Word-Level Timestamps
 
@@ -70,8 +84,8 @@ from tools.audio.tts_selector import TTSSelector
 result = TTSSelector().execute({
     "preferred_provider": "dashscope",
     "text": "如果 AI 真的会改变未来，普通人到底该怎么参与？",
-    "voice": "Cherry",
-    "output_path": "projects/my-video/assets/audio/narration.wav",
+    # Omit model/voice to use DASHSCOPE_TTS_MODEL / DASHSCOPE_TTS_VOICE defaults.
+    "output_path": "projects/my-video/assets/audio/narration.mp3",
 })
 ```
 
@@ -109,10 +123,14 @@ result = DashscopeAsr().execute({
 
 ### TTS (`dashscope_tts`)
 - `text` (required): text to synthesize (max 600 chars for qwen3-tts-flash)
-- `model`: default `qwen3-tts-flash`
-- `voice`: default `"Cherry"` — other voices: `"Ethan"`, `"Chelsie"`, etc.
-- `language_type`: default `"Auto"` — `"Chinese"`, `"English"`, `"Japanese"`, `"Korean"`
+- `model`: `qwen3-tts-flash` (default), or `cosyvoice-v2` for cloned CosyVoice voices
+- `voice`: Qwen voice name (`"Cherry"`, `"Ethan"`, `"Chelsie"`, ...) or a
+  CosyVoice voice ID (`cosyvoice-v2-xzv-...`). For CosyVoice it defaults to
+  `DASHSCOPE_TTS_VOICE`.
+- `language_type`: default `"Auto"` — `"Chinese"`, `"English"`, `"Japanese"`, `"Korean"` (Qwen-TTS only)
 - `instructions`: natural language delivery instructions (only for `qwen3-tts-instruct-flash`)
+- `format`: `mp3` (default), `pcm`, `wav`, `opus` (CosyVoice only; Qwen-TTS returns WAV)
+- `sample_rate`: 8000/12000/16000/22050/24000/44100/48000 (CosyVoice only; default 22050)
 
 ### ASR (`dashscope_asr`)
 - `audio_url` (required): **must be publicly accessible URL**
@@ -126,6 +144,8 @@ result = DashscopeAsr().execute({
 
 - **Image size error:** Use `"W*H"` with asterisk, not `"WxH"`. Example: `"2048*2048"`.
 - **TTS no audio URL:** Check `output.audio.url` — if empty, the model name or voice may be wrong.
+- **CosyVoice "url error":** CosyVoice must use the `SpeechSynthesizer` endpoint, not the multimodal-generation one; the tool routes by model automatically.
+- **CosyVoice voice error:** The cloned voice ID must match its creation model (e.g. `cosyvoice-v2`), otherwise the request fails.
 - **ASR "file not accessible":** `audio_url` must be publicly reachable. DashScope servers fetch the file; local paths and auth-gated URLs don't work.
 - **ASR poll timeout:** Increase `timeout_seconds` (default 300). Long audio files take longer to transcribe.
 - **ASR no word timestamps:** Ensure `enable_words: true` and model is `qwen3-asr-flash-filetrans` (not the sync `qwen3-asr-flash`).
