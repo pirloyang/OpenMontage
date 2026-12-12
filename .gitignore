@@ -65,6 +65,9 @@ internal/
 # Agent skills lock (local install tracking)
 skills-lock.json
 
+# Weekly GitHub skill runtime junk (scripts are tracked; pycache is not)
+skills/creative/github-weekly-video/**/__pycache__/
+
 # Generated images (logo drafts — final logo lives in assets/)
 logo_*.png
 generated_image.png

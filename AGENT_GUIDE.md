@@ -226,6 +226,12 @@ Also write `publish.json` (short title, description, hashtags, pinned comment) o
 final cut is approved. **The publishing package is part of delivery** — never end a
 production with only the MP4. See `skills/creative/short-form.md` → "Publish Package".
 
+For **news / product-launch / model-release** shorts (a link, an announcement, or "X 发布了"),
+also read `skills/creative/news-drop.md` first. It settles the rumor-vs-launch framing, the
+3-tier fact grading, the five data-card types, and the 20s/60s shot skeleton before any
+storyboard work starts. Getting the framing wrong here is the single most expensive mistake —
+a rumor cut that claims "已发布", or a launch cut that still carries "尚未发布", is unsalvageable.
+
 **Naming convention**: Use kebab-case derived from the video title (e.g., `hidden-math-of-nature`, `how-music-rewires-brain`).
 
 At pipeline initialization, before any stage runs:
@@ -493,7 +499,7 @@ Key capability families to look for in the output:
 - **character_animation** — Local character specs, SVG rigs, pose libraries, action timelines, previews, and QA.
 - **3d_world_generation** — Local semantic terrain, procedural biome scattering, explicit landmarks, diagnostic passes, and deterministic HyperFrames/Three.js camera fly-throughs. Route through `threejs_world` and read `skills/creative/3d-world-generation.md` plus `.agents/skills/threejs-world-generation/SKILL.md`.
 - **3d_asset_acquisition** — Rights-safe GLTF/GLB catalogs for production-tier Three.js worlds. Route through `threejs_asset_catalog`; never substitute blockout primitives for a requested detailed or reference-grade environment.
-- **3d_asset_generation** — Unique textured/PBR meshes from text or concept images. Route text-described hero assets through `atlas_3d`, image-conditioned assets and regional object extraction through `fal_3d`, and read `.agents/skills/3d-asset-generation/SKILL.md`. Announce provider/model/unit cost before every first paid call and sample before batching.
+- **3d_asset_generation** — Unique textured/PBR meshes from text or concept images. Route text-described hero assets through `atlas_3d`, image-conditioned assets and regional object extraction through `fal_3d`, or text, single-image, and two-to-four-view assets through `meshy_3d` when `MESHY_API_KEY` is the configured key, and read `.agents/skills/3d-asset-generation/SKILL.md`. Announce provider/model/unit cost before every first paid call and sample before batching.
 - **3d_world_rendering** — Production assembly, terrain, lighting, materials, camera, and image-sequence rendering in Blender. Route through `blender_world`; use Three.js for interactive/blockout review, not as a substitute for Blender when reference-grade scene density is requested.
 - **enhancement** — Upscale, background removal, face enhance, color grading.
 
