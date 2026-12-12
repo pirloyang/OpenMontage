@@ -226,6 +226,12 @@ Also write `publish.json` (short title, description, hashtags, pinned comment) o
 final cut is approved. **The publishing package is part of delivery** — never end a
 production with only the MP4. See `skills/creative/short-form.md` → "Publish Package".
 
+For **news / product-launch / model-release** shorts (a link, an announcement, or "X 发布了"),
+also read `skills/creative/news-drop.md` first. It settles the rumor-vs-launch framing, the
+3-tier fact grading, the five data-card types, and the 20s/60s shot skeleton before any
+storyboard work starts. Getting the framing wrong here is the single most expensive mistake —
+a rumor cut that claims "已发布", or a launch cut that still carries "尚未发布", is unsalvageable.
+
 **Naming convention**: Use kebab-case derived from the video title (e.g., `hidden-math-of-nature`, `how-music-rewires-brain`).
 
 At pipeline initialization, before any stage runs:

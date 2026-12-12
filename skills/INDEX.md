@@ -135,6 +135,11 @@ Pipeline type skills provide production guidance for specific video formats, ind
 | Skill | File | When to Use |
 |-------|------|-------------|
 | Short-Form | `creative/short-form.md` | TikTok, Reels, Shorts â€" vertical 9:16, under 60s |
+| News Drop | `creative/news-drop.md` | 新闻资讯 / 模型发布：传闻vs发布基调判定、事实分级、数据卡五型、20s/60s 骨架、QA 清单 |
+| GitHub Weekly | `creative/github-weekly-video/SKILL.md` | 每周 GitHub 周榜短片：抓榜去重、四段式口播、克隆音配音、9:16 渲染、视频号版 + 通用版、发布包 |
+| OSS Project Showcase | `creative/oss-project-showcase.md` | 开源单项目展示片：六段结构（先看成品→社区作品→本体→能力→生态→怎么开始）、photo/grid/list 三型场景、props 契约 |
+| Comedy Skit Remake | `creative/comedy-skit-remake.md` | 幽默短剧复刻 · 动态漫画：台词顺序锁死、笑点地图、角色常量、zoompan 一帧拆多镜、多轨 adelay 混音 |
+| Tech Selection Whiteboard | `creative/tech-selection-whiteboard.md` | 技术选型白板：约束→候选→硬淘汰→边际成本→反转→选择→落地→边界，Atelier 手写合成 |
 | Long-Form | `creative/long-form.md` | YouTube 10+ min â€" chapters, retention, end screens |
 | Screen Recording | `creative/screen-recording.md` | Code walkthroughs, tutorials, software demos |
 | Animation Pipeline | `creative/animation-pipeline.md` | Motion graphics, easing, transitions, composition |
