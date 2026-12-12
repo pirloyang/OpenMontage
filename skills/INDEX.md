@@ -135,6 +135,7 @@ Pipeline type skills provide production guidance for specific video formats, ind
 | Skill | File | When to Use |
 |-------|------|-------------|
 | Short-Form | `creative/short-form.md` | TikTok, Reels, Shorts â€" vertical 9:16, under 60s |
+| Realtime News Short | `creative/realtime-news-short.md` | Breaking news, launches, open-source releases, funding, policy changes, leaderboards, public-figure quotes — two-line conflict headline, real-evidence assets, "but" counterpoint layer, identity-hook pinned comment; 15/30/45s templates |
 | Long-Form | `creative/long-form.md` | YouTube 10+ min â€" chapters, retention, end screens |
 | Screen Recording | `creative/screen-recording.md` | Code walkthroughs, tutorials, software demos |
 | Animation Pipeline | `creative/animation-pipeline.md` | Motion graphics, easing, transitions, composition |

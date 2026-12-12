@@ -3,6 +3,10 @@
 > Sources: TikTok Creator Portal, Instagram for Business blog, YouTube Shorts documentation,
 > Hootsuite Social Trends Report 2025, OpusClip retention data 2025, Shortimize 35B Shorts
 > analysis, PostPlanify safe zones 2026, Kreatli platform guides, TTS Vibes hook statistics
+>
+> For news / breaking-news content (launches, open-source releases, funding, policy, leaderboards,
+> public-figure quotes), use `creative/realtime-news-short.md` on top of this skill — it defines the
+> fact layer, real-evidence collection, two-line conflict headline, and the "but" counterpoint structure.
 
 ## Quick Reference Card
 
