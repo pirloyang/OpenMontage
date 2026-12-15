@@ -161,6 +161,7 @@ speculative model strings.
 | **Gemini Omni Flash** | Google `gemini_omni_video` (`gemini-omni-1.1-flash`) | `gemini_omni_fal` (T2V, I2V, references, editing) | `runway_video` model `gemini_omni_flash` | Legacy `GeminiVideoOmni` mapping is not a stable 1.1 fallback; migrate separately to `GeminiVideoOmniV2` | Not available as local weights |
 | **Seedance 2.5** | Volcengine `seedance_ark` model variant `2.5` | `seedance_video` model version `2.5` | `runway_video` model `seedance2_5` | `ByteDance2TextToVideoNode` (hosted, paid credits) | Not available as local weights |
 | **MiniMax H3** | `minimax_video` model `MiniMax-H3` | `minimax_fal_video` (`hailuo-03`) | `runway_video` model `hailuo3` | `MinimaxHailuo03TextToVideoNode` (hosted, paid credits) | Supported with official open weights and an exported API workflow |
+| **HappyWan** | Alibaba Model Studio (`happywan`, `happywan-prime`); no direct adapter yet | `happywan_fal_video` (T2V, I2V with optional last frame, references incl. video/audio; 2–45 s, native audio) | Not offered | Not offered | Not available as local weights |
 | **Pika H3 Flex** | Pika API `pika_video` model `pika-h3-flex` | Not offered | Not offered | Not offered | Open-weight LoRA adapters on Hugging Face for a MiniMax H3 ComfyUI graph via `comfyui_video` custom workflows (community path, unverified) |
 
 ComfyUI Partner Nodes run inside the ComfyUI graph but call hosted services;
@@ -388,7 +389,7 @@ reference-image inputs are normalized to the provider's `images` array.
 
 **Tools unlocked:** `flux_image`, `recraft_image`, `seedream_image`,
 `kling_video`, `veo_video`, `seedance_video`, `gemini_omni_fal`,
-`minimax_fal_video`, `fal_elevenlabs_tts`, `fal_elevenlabs_music`
+`minimax_fal_video`, `happywan_fal_video`, `fal_elevenlabs_tts`, `fal_elevenlabs_music`
 **Env var:** `FAL_KEY`
 
 #### Setup
@@ -411,6 +412,7 @@ No subscription — pure pay-as-you-go, no minimum spend.
 | Recraft v3 | ~$0.04/image | 25 images |
 | Seedream 5 Pro (up to 1536x1536) | $0.0675/image | ~14 images |
 | Seedream 5 Pro (up to 2048x2048) | $0.135/image | ~7 images |
+| Nano Banana 3 (`gemini_fal_image`, `gemini-nano-banana-3`) | token-billed; resolution-dependent (1K–8K) | quote required |
 
 **Video generation:**
 
@@ -420,6 +422,8 @@ No subscription — pure pay-as-you-go, no minimum spend.
 | Seedance 2.5 | endpoint-dependent | 4–30 seconds |
 | Gemini Omni Flash | endpoint-dependent | 3–10 seconds |
 | MiniMax H3 (`hailuo-03`) | endpoint-dependent | 4–15 seconds |
+| HappyWan (`happywan_fal_video`) | $0.05 / $0.10 / $0.20 per sec at 480p / 720p / 1080p, plus reference video seconds in `reference_to_video` at the same rate | 5–20 seconds |
+| HappyWan Prime | $0.068 / $0.14 / $0.28 per sec at 480p / 720p / 1080p, plus reference video at $0.0408 / $0.084 / $0.168 per sec | 3.5–15 seconds |
 | Veo 3 | $0.40/sec | 2.5 seconds |
 | WAN 2.5 | $0.05/sec | 20 seconds |
 
@@ -1092,6 +1096,12 @@ Google TTS offers 700+ voices across 50+ languages. Voice names follow the patte
 | GPT Image 2 | 1024x1536 / 1536x1024 | low | $0.005 |
 | GPT Image 2 | 1024x1536 / 1536x1024 | medium | $0.041 |
 | GPT Image 2 | 1024x1536 / 1536x1024 | high | $0.165 |
+
+**GPT Image 2.6 on fal:** `openai_fal_image` exposes `gpt-image-2.6-flare` and
+`gpt-image-2.6-sunburst` (generate and edit) with `FAL_KEY`. fal bills them by
+tokens at OpenAI's list rates (image output $30 per 1M tokens), so the price depends
+on size and `quality` (`auto`…`max`); get a quote before production. The direct
+`openai_image` tool does not route 2.6 yet.
 
 > **Note:** DALL-E 2/3 were shut down by OpenAI on 2026-05-12, and the `gpt-image-1` family (`gpt-image-1-mini`, `gpt-image-1.5`) retires 2026-12-01 — `gpt-image-2` is OpenAI's recommended replacement ([deprecations](https://developers.openai.com/api/docs/deprecations)).
 
