@@ -65,11 +65,13 @@ description: 制作微信视频号资讯/实测类短视频（1080×1920、公�
 
 ## 工程流程（本仓库惯例）
 
-1. 素材落 `assets/`，预抽帧到 `assets/vid/<seg>/f%04d.png`（`tools/make_frames.py`，15fps）。
-2. 版式真源 `preview.html`；逐格截图目检用 `tools/shoot_cards.py` 或 `render.py`。
-3. 成片 `render.py`：Playwright 逐帧等 `__frameReady(i,f)` 后截图，临时帧放 `F:\dev-cache\render_tmp`（设置 `TEMP`/`TMP`；C 盘常见只剩 1–2GB，会报 `No space left on device`），再 ffmpeg 合成 `out.mp4`。
-4. 封面 `tools/cover.html` → `python tools/shoot_cover.py` → `cover_3x4.png`。
-5. `publish.json` 存短标题、描述、话题、置顶评论、封面说明、口径红线；文档 `shot_plan.md`、`fact_card.md` 与成片同步。
+可复用脚手架：`skills/creative/wechat-channels-news-video/scaffold/`（`new_project.py` 实例化新项目、`project.example.json` 配置模板、`tools/` 通用脚本、`templates/` 参考版式，详见 `scaffold/README.md`）。每期项目把 `project.json` 放项目根目录，路径 / 格数 / 时长 / 动态格 / 来源白名单 / 封面变体都从配置读取，不再改脚本常量；版式（`preview.html`、`tools/cover.html`）仍按每期选题改写。
+
+1. 素材落 `assets/raw/`，`python tools/make_frames.py` 按 `project.json.media` 预抽帧到 `assets/vid/<seg>/f%04d.jpg`。
+2. 版式真源 `preview.html`（逐帧接口 `window.__cap(i,p,t)` / `window.__vidReady(i)`）；逐格截图目检 `python tools/shoot_cards.py`（看 PANEL/TITLES/OVERFLOW 与 `assets/qa_*.png`）。
+3. 成片 `python render.py`：读 `project.json.video`，Playwright 逐帧截图（优先系统临时目录，空间不足才落项目 `_render_tmp`），再 ffmpeg 合成 `out.mp4`。
+4. 封面 `tools/cover.html` → `python tools/shoot_cover.py` → `cover_3x4.png`；`python tools/make_variants.py` 同步变体。
+5. `publish.json` 存短标题、描述、话题、置顶评论、封面说明、口径红线；`python tools/lint_publish.py` 退出码 0 才算通过；文档 `shot_plan.md`、`fact_card.md` 与成片同步。
 6. PowerShell 5 注意：`chcp 65001`、`$env:PYTHONIOENCODING='utf-8'`；删除网络盘文件用 `Remove-Item -Force`；`curl.exe` 而非 `curl`。
 7. 环境常见误报：搜狗输入法 `SogouPY\verify.ini` 权限拦截、自动审查 `target_not_pending` 会显示 failed，但只要退出码 0 且产物齐全即可按实际产物为准。
 

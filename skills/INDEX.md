@@ -139,7 +139,7 @@ Pipeline type skills provide production guidance for specific video formats, ind
 | News Drop | `creative/news-drop.md` | 新闻资讯 / 模型发布：传闻vs发布基调判定、事实分级、数据卡五型、20s/60s 骨架、QA 清单 |
 | GitHub Weekly | `creative/github-weekly-video/SKILL.md` | 每周 GitHub 周榜短片：抓榜去重、四段式口播、克隆音配音、9:16 渲染、视频号版 + 通用版、发布包 |
 | Science Explainer | `creative/science-explainer-video/SKILL.md` | 科普类口播短视频：10s 钩子→第一幕规律内实测→"后背发凉"转折→第二幕越界能力→原声金句→"不过…"三重收束；蓝底卡片模板、DashScope CosyVoice v2 克隆音（voice_id.txt）、脚本 voice.py / clone_voice.py |
-| WeChat Channels News Video | `creative/wechat-channels-news-video/SKILL.md` | 微信视频号资讯/实测类短视频：1080×1920 公告板式逐帧视频、深色科技蓝、3:4 海报封面、开头快剪或官方演示开场、第三方水印清理、发布文案与 lint | — |
+| WeChat Channels News Video | `creative/wechat-channels-news-video/SKILL.md` | 微信视频号资讯/实测类短视频：1080×1920 公告板式逐帧视频、深色科技蓝、3:4 海报封面、开头快剪或官方演示开场、第三方水印清理、发布文案与 lint；附可复用脚手架 `scaffold/`（`new_project.py` + `project.json` 配置驱动） | — |
 | OSS Project Showcase | `creative/oss-project-showcase.md` | 开源单项目展示片：六段结构（先看成品→社区作品→本体→能力→生态→怎么开始）、photo/grid/list 三型场景、props 契约 |
 | Comedy Skit Remake | `creative/comedy-skit-remake.md` | 幽默短剧复刻 · 动态漫画：台词顺序锁死、笑点地图、角色常量、zoompan 一帧拆多镜、多轨 adelay 混音 |
 | Tech Selection Whiteboard | `creative/tech-selection-whiteboard.md` | 技术选型白板：约束→候选→硬淘汰→边际成本→反转→选择→落地→边界，Atelier 手写合成 |

@@ -1,0 +1,164 @@
+{
+  "project": "my-wechat-video",
+  "frame_fps": 10,
+  "video": {
+    "fps": 30,
+    "entry_ms": 300,
+    "durations_ms": [
+      3500,
+      3500,
+      4000,
+      4000,
+      4000,
+      4000,
+      3500,
+      3500
+    ],
+    "video_cards": [
+      0
+    ],
+    "preview": "preview.html",
+    "output": "out.mp4",
+    "width": 1080,
+    "height": 1920,
+    "bgm": "audio/bgm.m4a",
+    "bgm_start_s": 0,
+    "fade_out_s": 1,
+    "crf": 18,
+    "preset": "medium",
+    "audio_bitrate": "128k"
+  },
+  "videos": {
+    "v0": {
+      "frames": 40,
+      "fps": 10
+    },
+    "v1": {
+      "frames": 40,
+      "fps": 10
+    },
+    "v2": {
+      "frames": 40,
+      "fps": 10
+    },
+    "v3": {
+      "frames": 40,
+      "fps": 10
+    }
+  },
+  "cover": {
+    "html": "tools/cover.html",
+    "output": "cover_3x4.png",
+    "viewport": [
+      1080,
+      1440
+    ],
+    "scale": 2,
+    "selector": "#cover",
+    "wait_ms": 1200,
+    "variants": [
+      {
+        "file": "cover_3x4_latest.png",
+        "mode": "copy"
+      },
+      {
+        "file": "cover_3x4_mobile.jpg",
+        "mode": "resize",
+        "width": 1080,
+        "height": 1440,
+        "quality": 92
+      },
+      {
+        "file": "cover_3x4_v6.jpg",
+        "mode": "resize",
+        "width": 1080,
+        "height": 1440,
+        "quality": 92
+      },
+      {
+        "file": "cover_3x4_v7.jpg",
+        "mode": "resize",
+        "width": 1080,
+        "height": 1440,
+        "quality": 92
+      }
+    ]
+  },
+  "qa": {
+    "out_dir": "assets"
+  },
+  "media": {
+    "raw_dir": "assets/raw/vid",
+    "vid_dir": "assets/vid",
+    "assets_dir": "assets",
+    "hooks": [],
+    "sequences": [
+      {
+        "out": "v0",
+        "src": "clip0.mp4",
+        "start": 0,
+        "frames": 40,
+        "fps": 10,
+        "w": 470,
+        "h": 264
+      },
+      {
+        "out": "v1",
+        "src": "clip1.mp4",
+        "start": 0,
+        "frames": 40,
+        "fps": 10,
+        "w": 470,
+        "h": 264
+      },
+      {
+        "out": "v2",
+        "src": "clip2.mp4",
+        "start": 0,
+        "frames": 40,
+        "fps": 10,
+        "w": 470,
+        "h": 264
+      },
+      {
+        "out": "v3",
+        "src": "clip3.mp4",
+        "start": 0,
+        "frames": 40,
+        "fps": 10,
+        "w": 470,
+        "h": 264
+      }
+    ],
+    "stills": [
+      {
+        "src": "clip0.mp4",
+        "t": 0,
+        "w": 952,
+        "h": 330,
+        "out": "card_what.jpg",
+        "focus": 0.5
+      }
+    ]
+  },
+  "lint": {
+    "html_files": [
+      "preview.html",
+      "tools/cover.html"
+    ],
+    "publish": "publish.json",
+    "error_words_extra": [],
+    "warn_words": [
+      "口径"
+    ],
+    "source_label": "素材来源",
+    "source_patterns": [
+      "blog\\.google（Gemini Live Duplex 1 发布博客）",
+      "blog\\.google / openai\\.com（官方发布博客）",
+      "openai\\.com（GPT-Live-1\\.2 发布博客）",
+      "openai\\.com / blog\\.google（官方发布博客）"
+    ],
+    "short_title_max": 16,
+    "description_max": 500
+  }
+}

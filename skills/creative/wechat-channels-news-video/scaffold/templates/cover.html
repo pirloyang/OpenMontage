@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>cover 3:4 poster — 为什么大佬都看重全双工？GPT-Live-1.2</title>
+<style>
+  :root{
+    --acc:#3DE1FF; --hot:#FFB020; --hot2:#FF7A00; --dim:#9DB4CE; --mute:#6B83A3;
+  }
+  html,body{margin:0;background:#02050B;}
+  .cover{position:relative;width:1080px;height:1440px;overflow:hidden;
+    background:linear-gradient(168deg,#0A1E33 0%,#061120 46%,#04080F 100%);
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#fff;}
+  .glowA{position:absolute;left:-380px;top:-320px;width:1700px;height:1100px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,175,255,.24),rgba(0,175,255,0));}
+  .glowB{position:absolute;left:420px;top:-260px;width:1100px;height:900px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(255,140,0,.20),rgba(255,140,0,0));}
+  .glowC{position:absolute;left:360px;top:980px;width:1400px;height:1000px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(40,95,255,.16),rgba(40,95,255,0));}
+  .grid{position:absolute;inset:0;opacity:.4;
+    background-image:
+      repeating-linear-gradient(0deg,rgba(110,190,255,.07) 0 1px,transparent 1px 120px),
+      repeating-linear-gradient(90deg,rgba(110,190,255,.06) 0 1px,transparent 1px 120px);}
+  .cn{position:absolute;width:72px;height:72px;border-color:rgba(61,225,255,.42);border-style:solid;border-width:0;}
+  .cn.tl{left:20px;top:20px;border-left-width:2px;border-top-width:2px;}
+  .cn.tr{right:20px;top:20px;border-right-width:2px;border-top-width:2px;}
+  .cn.bl{left:20px;bottom:20px;border-left-width:2px;border-bottom-width:2px;}
+  .cn.br{right:20px;bottom:20px;border-right-width:2px;border-bottom-width:2px;}
+
+  /* 顶部：两天两巨头时间线 */
+  .topbar{position:absolute;left:0;right:0;top:40px;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .pill{display:inline-flex;align-items:center;height:50px;padding:0 14px;border-radius:999px;
+    font-size:24px;font-weight:800;white-space:nowrap;letter-spacing:.1px;}
+  .pill.g{color:#D8F8FF;border:2px solid rgba(61,225,255,.7);background:rgba(6,54,78,.6);
+    box-shadow:0 0 22px rgba(34,195,255,.2);}
+  .pill.g b{color:var(--acc);font-family:Consolas,monospace;font-size:25px;margin-right:6px;}
+  .pill.o{color:#FFE0B2;border:2px solid rgba(255,176,32,.75);background:rgba(80,44,4,.55);
+    box-shadow:0 0 22px rgba(255,150,0,.22);}
+  .pill.o b{color:#FFB020;font-family:Consolas,monospace;font-size:25px;margin-right:6px;}
+  .arr{font-size:22px;font-weight:900;color:#FFB020;text-shadow:0 0 14px rgba(255,160,0,.6);}
+  .gapbadge{display:inline-flex;align-items:center;height:50px;padding:0 12px;border-radius:13px;
+    background:linear-gradient(160deg,#FFB020,#FF6A00);color:#1A0E00;font-size:26px;font-weight:900;
+    letter-spacing:1px;white-space:nowrap;transform:rotate(-2deg);
+    box-shadow:0 8px 22px rgba(255,110,0,.4),0 0 0 4px rgba(255,176,32,.2);}
+
+  /* 大标题 */
+  .head{position:absolute;left:0;right:0;top:108px;text-align:center;line-height:1;white-space:nowrap;}
+  .head .l1{font-size:128px;font-weight:900;letter-spacing:2px;color:#F4FAFF;
+    text-shadow:0 6px 12px rgba(0,0,0,.9),0 0 34px rgba(61,225,255,.18);}
+  .head .l2{margin-top:8px;padding-left:26px;font-size:138px;font-weight:900;letter-spacing:1px;color:#F4FAFF;
+    text-shadow:0 6px 12px rgba(0,0,0,.92),0 0 40px rgba(61,225,255,.2);}
+  .head .l2 .a{color:var(--acc);text-shadow:0 6px 12px rgba(0,0,0,.92),0 0 46px rgba(61,225,255,.42);}
+  .head .l2 .q{color:var(--hot);text-shadow:0 6px 12px rgba(0,0,0,.92),0 0 40px rgba(255,150,0,.5);}
+
+  /* 新闻事实锚点 */
+  .anchor{position:absolute;left:0;right:0;top:398px;text-align:center;font-size:33px;font-weight:800;
+    color:#D2E4F6;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.8);}
+  .anchor em{font-style:normal;color:var(--acc);}
+
+  /* 主视觉：官方实时视频通话界面三联（无叠字/无来源署名） */
+  .trio{position:absolute;left:40px;top:452px;width:1000px;height:486px;display:flex;gap:14px;}
+  .trio .pic{width:324px;height:486px;box-sizing:border-box;border-radius:22px;overflow:hidden;
+    border:2px solid rgba(61,225,255,.55);background:#0A5BD6;
+    box-shadow:0 0 28px rgba(34,195,255,.28),0 16px 36px rgba(0,0,0,.55);}
+  .trio .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;}
+
+  /* 核心钩子 */
+  .hook1{position:absolute;left:0;right:0;top:950px;text-align:center;font-size:100px;font-weight:900;
+    letter-spacing:3px;line-height:1.12;color:#F6FBFF;white-space:nowrap;
+    text-shadow:0 4px 10px rgba(0,0,0,.9),0 0 28px rgba(61,225,255,.18);}
+  .hook1 em{font-style:normal;color:var(--acc);text-shadow:0 4px 10px rgba(0,0,0,.9),0 0 32px rgba(61,225,255,.4);}
+  .hook2{position:absolute;left:0;right:0;top:1066px;text-align:center;font-size:56px;font-weight:900;
+    letter-spacing:2px;line-height:1.2;color:#fff;white-space:nowrap;text-shadow:0 3px 8px rgba(0,0,0,.9);}
+  .hook2 .o{color:var(--hot);}
+
+  /* 数据三连 */
+  .chips{position:absolute;left:40px;top:1146px;width:1000px;display:flex;gap:14px;}
+  .chip{width:324px;height:104px;box-sizing:border-box;border-radius:18px;
+    border:1px solid rgba(61,225,255,.36);background:rgba(5,16,30,.84);
+    box-shadow:0 14px 40px rgba(2,8,16,.55),inset 0 0 40px rgba(34,195,255,.05);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .chip .v{font-family:"Segoe UI",Consolas,sans-serif;font-size:46px;font-weight:900;line-height:1;
+    color:var(--acc);letter-spacing:.5px;}
+  .chip.hot .v{color:var(--hot);font-family:"Microsoft YaHei",sans-serif;letter-spacing:2px;}
+  .chip .k{margin-top:5px;font-size:23px;font-weight:800;color:#EAF4FF;line-height:1.1;white-space:nowrap;}
+  .chip .s{margin-top:3px;font-size:19px;color:var(--dim);line-height:1.1;white-space:nowrap;}
+
+  /* 底部收口 */
+  .future{position:absolute;left:0;right:0;top:1268px;text-align:center;font-size:44px;font-weight:900;
+    letter-spacing:1px;color:#F4FAFF;text-shadow:0 3px 8px rgba(0,0,0,.85);white-space:nowrap;}
+  .future em{font-style:normal;color:var(--hot);}
+  .fine{position:absolute;left:0;right:0;top:1340px;text-align:center;font-size:23px;color:var(--mute);white-space:nowrap;}
+  .fine b{color:var(--dim);font-weight:700;}
+</style>
+</head>
+<body>
+  <div class="cover" id="cover">
+    <div class="glowA"></div><div class="glowB"></div><div class="glowC"></div>
+    <div class="grid"></div>
+    <div class="cn tl"></div><div class="cn tr"></div><div class="cn bl"></div><div class="cn br"></div>
+
+    <div class="topbar">
+      <span class="pill g"><b>12.16</b>谷歌发 Duplex 1</span>
+      <span class="arr">→</span>
+      <span class="gapbadge">仅隔 2 天</span>
+      <span class="arr">→</span>
+      <span class="pill o"><b>12.18</b>OpenAI 发 GPT-Live-1.2</span>
+    </div>
+
+    <div class="head">
+      <div class="l1">为什么大佬</div>
+      <div class="l2">都看重<span class="a">全双工</span><span class="q">？</span></div>
+    </div>
+
+    <div class="anchor">OpenAI 发布 <em>GPT-Live-1.2</em> · 原生全双工视频</div>
+
+    <div class="trio">
+      <div class="pic"><img src="../assets/cover_ui_bay.jpg" alt="GPT-Live-1.2 官方演示：ChatGPT 实时视频对话界面，手机镜头对准海湾、边看边问"></div>
+      <div class="pic"><img src="../assets/cover_ui_pancake.jpg" alt="GPT-Live-1.2 官方演示：边倒面糊边和 ChatGPT 实时语音视频对话"></div>
+      <div class="pic"><img src="../assets/cover_ui_menu.jpg" alt="GPT-Live-1.2 官方演示：ChatGPT 实时视频翻译中文菜单"></div>
+    </div>
+
+    <div class="hook1">能同时 <em>听 · 说 · 看</em></div>
+    <div class="hook2">视频接进全双工，<span class="o">贴身肉搏开始</span></div>
+
+    <div class="chips">
+      <div class="chip">
+        <div class="v">80%</div>
+        <div class="k">AV-SpeakerBench</div>
+        <div class="s">Duplex 1 为 54.4%</div>
+      </div>
+      <div class="chip">
+        <div class="v">94%</div>
+        <div class="k">旁聊与背景人声</div>
+        <div class="s">GPT-Live-1.1 为 60%</div>
+      </div>
+      <div class="chip hot">
+        <div class="v">2 天</div>
+        <div class="k">两巨头连发</div>
+        <div class="s">12.16 → 12.18</div>
+      </div>
+    </div>
+
+    <div class="future">抢的可能不是功能，是<em>下一代人机入口</em></div>
+    <div class="fine"><b>Gemini Live Duplex 1 · 2026-12-16</b> ｜ <b>GPT-Live-1.2 · 2026-12-18（美东）</b></div>
+  </div>
+</body>
+</html>

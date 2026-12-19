@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>preview — GPT-Live-1.2：全双工语音为何成巨头必争之地（公告板 30.0s / 8格）</title>
+<style>
+  :root{
+    --acc:#3DE1FF; --edge:#22C3FF; --body:#B4C6DE; --src:#6B83A3; --dim:#9DB4CE; --hot:#FFB020;
+  }
+  html,body{margin:0;background:#04080F;color:#E6F1FB;font-family:"Microsoft YaHei",sans-serif;}
+  .wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px;}
+  .meta{color:var(--src);font-size:13px;text-align:center;line-height:1.7;}
+  .meta b{color:var(--dim);}
+  .stage{height:calc(100vh - 150px);display:flex;align-items:flex-start;justify-content:center;}
+  .board{width:1080px;height:1920px;position:relative;flex:0 0 auto;transform-origin:top center;
+    background:linear-gradient(180deg,#061020 0%,#0A1B2D 100%);overflow:hidden;border-radius:6px;}
+  .glow1{position:absolute;left:-160px;top:800px;width:1400px;height:1400px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,180,255,.17),rgba(0,180,255,0));}
+  .glow2{position:absolute;left:-360px;top:-240px;width:1800px;height:1040px;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(56,110,255,.14),rgba(56,110,255,0));}
+  .t0{position:absolute;left:40px;top:208px;transform:translateY(-50%);font-size:38px;font-weight:700;
+    color:#A9C4DC;letter-spacing:.3px;white-space:nowrap;text-shadow:0 3px 16px rgba(0,0,0,.45);}
+  .t1{position:absolute;left:40px;top:292px;transform:translateY(-50%);font-size:54px;font-weight:700;
+    color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.45);white-space:nowrap;}
+  .t3{position:absolute;left:40px;top:376px;width:1000px;height:92px;border-radius:20px;
+    background:linear-gradient(135deg,#0B4A6F,#0E7490);text-align:center;line-height:92px;
+    font-size:48px;font-weight:700;color:#fff;white-space:nowrap;}
+  .t3 .a{color:var(--acc);}
+  .t3 .hot{color:var(--hot);}
+  .win{position:absolute;left:40px;top:510px;width:1000px;height:740px;border-radius:24px;
+    background:#000;box-shadow:0 0 28px rgba(34,195,255,.55),0 18px 44px rgba(2,8,16,.55);
+    outline:2px solid var(--edge);overflow:hidden;}
+  .card{position:absolute;inset:24px;display:none;color:#fff;}
+  .card.on{display:block;animation:enter .30s ease-out;}
+  @keyframes enter{from{opacity:0;transform:translateY(40px);filter:blur(12px);}to{opacity:1;transform:translateY(0);filter:blur(0);}}
+  .a{color:var(--acc);} .w{color:#fff;font-weight:700;} .hot{color:var(--hot);}
+  .gen{text-align:center;font-size:16px;color:#5E748F;margin-top:2px;letter-spacing:.3px;}
+  .shot{display:block;border-radius:10px;box-shadow:0 0 0 1px rgba(34,195,255,.55),0 10px 26px rgba(0,0,0,.45);}
+  .pull{position:absolute;left:0;right:0;text-align:center;font-weight:800;color:#fff;line-height:1.34;}
+  .pull .a{color:var(--acc);}
+  .note{position:absolute;left:0;right:0;text-align:center;font-size:24px;color:var(--dim);}
+  .dtitle{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:38px;font-weight:800;color:#fff;white-space:nowrap;}
+  .dsub{position:absolute;left:0;right:0;top:60px;text-align:center;font-size:22px;color:var(--dim);white-space:nowrap;}
+  .flag{position:absolute;left:0;right:0;text-align:center;font-weight:800;color:#fff;}
+  .flag .a{color:var(--acc);} .flag .hot{color:var(--hot);}
+  /* 01 时间线：谷歌 Duplex 1 → OpenAI GPT-Live-1.2 */
+  .tl .row{position:absolute;left:0;right:0;height:172px;border:1px solid rgba(61,225,255,.4);border-radius:16px;
+    background:rgba(8,22,38,.66);display:flex;align-items:center;padding:0 20px;box-sizing:border-box;}
+  .tl .row.r1{top:96px;border-color:rgba(255,176,32,.5);background:linear-gradient(135deg,rgba(120,72,10,.28),rgba(8,22,38,.7));}
+  .tl .row.r2{top:338px;}
+  .tl .date{flex:0 0 150px;text-align:center;border-right:1px solid rgba(61,225,255,.25);padding-right:10px;box-sizing:border-box;}
+  .tl .r1 .date{border-right-color:rgba(255,176,32,.3);}
+  .tl .date b{display:block;font-size:44px;font-weight:900;line-height:1.05;color:var(--hot);font-family:Consolas,monospace;}
+  .tl .r2 .date b{color:var(--acc);}
+  .tl .date small{display:block;font-size:19px;color:var(--dim);margin-top:6px;letter-spacing:.5px;}
+  .tl .desc{flex:1;padding-left:18px;box-sizing:border-box;}
+  .tl .desc b{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.25;white-space:nowrap;}
+  .tl .desc span{display:block;font-size:19.5px;color:var(--dim);line-height:1.35;margin-top:5px;white-space:nowrap;}
+  .tl .mid{position:absolute;left:0;right:0;top:274px;height:58px;display:flex;align-items:center;justify-content:center;gap:16px;}
+  .tl .mid i{display:block;width:250px;height:1px;background:linear-gradient(90deg,rgba(255,176,32,0),rgba(255,176,32,.75));}
+  .tl .mid i.r{background:linear-gradient(90deg,rgba(61,225,255,.75),rgba(61,225,255,0));}
+  .tl .mid b{font-size:27px;font-weight:900;color:var(--hot);white-space:nowrap;}
+  .tl .note{top:520px;font-size:19px;color:var(--dim);}
+  .tl .flag{top:588px;font-size:28px;}
+  .tl .gen{position:absolute;left:0;right:0;top:660px;}
+  /* 02 全双工视频：官方实拍 + 三行说明 */
+  .what .shot{position:absolute;left:0;top:0;width:952px;height:330px;object-fit:cover;object-position:50% 50%;}
+  .what .pull{top:342px;font-size:32px;line-height:1.3;}
+  .what .box{position:absolute;left:0;right:0;top:396px;border:1px solid rgba(61,225,255,.4);border-radius:14px;
+    background:rgba(8,22,38,.66);padding:8px 20px;box-sizing:border-box;}
+  .what .box .it{position:relative;padding-left:18px;font-size:22px;color:#fff;line-height:1.3;margin-bottom:5px;}
+  .what .box .it:last-child{margin-bottom:0;}
+  .what .box .it:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--acc);}
+  .what .box .it small{display:block;font-size:18px;line-height:1.3;color:var(--dim);}
+  .what .flag{top:598px;font-size:26px;}
+  .what .gen{position:absolute;left:0;right:0;top:660px;}
+  /* 03 官方演示 2×2 动态播放 */
+  .demo .grid{position:absolute;left:0;right:0;top:96px;display:flex;flex-wrap:wrap;gap:12px;}
+  .demo .cell{position:relative;width:470px;height:264px;border-radius:14px;overflow:hidden;
+    border:1px solid rgba(61,225,255,.45);background:#061020;box-sizing:border-box;
+    box-shadow:0 8px 20px rgba(0,0,0,.4);}
+  .demo .cell img{display:block;width:100%;height:100%;object-fit:cover;}
+  .demo .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 9px;
+    background:linear-gradient(180deg,rgba(2,8,16,0),rgba(2,8,16,.9) 62%);}
+  .demo .cap b{display:block;font-size:22px;font-weight:800;color:#fff;line-height:1.25;text-shadow:0 2px 6px rgba(0,0,0,.9);}
+  .demo .cap span{display:block;font-size:17px;color:#BFE9F5;line-height:1.3;margin-top:2px;text-shadow:0 2px 6px rgba(0,0,0,.9);}
+  .demo .gen{position:absolute;left:0;right:0;top:660px;}
+  /* 四宫格 */
+  .tech .grid{position:absolute;left:0;right:0;top:108px;display:flex;flex-wrap:wrap;gap:14px;}
+  .tech .cell{width:469px;height:186px;border:1px solid rgba(61,225,255,.4);border-radius:14px;
+    background:rgba(8,22,38,.66);padding:16px 18px;box-sizing:border-box;}
+  .tech .cell h4{margin:0 0 9px;font-size:28px;font-weight:800;color:var(--acc);line-height:1.2;}
+  .tech .cell p{margin:0;font-size:21px;color:#E6F1FB;line-height:1.44;}
+  .tech .cell p small{display:block;font-size:18.5px;color:var(--dim);font-weight:400;margin-top:4px;}
+  .tech .flag{top:520px;font-size:28px;}
+  .tech .gen{position:absolute;left:0;right:0;top:660px;}
+  /* 07 收尾总结 */
+  .sum .qbox{position:absolute;left:0;right:0;top:0;border:1px solid rgba(61,225,255,.45);border-radius:14px;
+    background:rgba(8,22,38,.66);padding:8px 22px;box-sizing:border-box;text-align:center;}
+  .sum .ql{font-size:26px;font-weight:800;color:#fff;line-height:1.3;}
+  .sum .ql .a{color:var(--acc);} .sum .ql .hot{color:var(--hot);}
+  .sum .bigq{position:absolute;left:0;right:0;top:64px;text-align:center;font-size:52px;font-weight:800;color:#fff;line-height:1.24;}
+  .sum .bigq .a{color:var(--acc);}
+  .sum .items{position:absolute;left:0;right:0;top:150px;}
+  .sum .item{display:flex;align-items:center;height:108px;margin-bottom:12px;border:1px solid rgba(61,225,255,.36);
+    border-radius:14px;background:rgba(8,22,38,.62);padding:0 20px;box-sizing:border-box;}
+  .sum .item .tag{flex:0 0 176px;font-size:25px;font-weight:800;color:var(--acc);line-height:1.25;}
+  .sum .item .tag small{display:block;font-size:16px;color:var(--src);font-weight:400;margin-top:3px;}
+  .sum .item .tx{flex:1;font-size:21px;color:#E6F1FB;line-height:1.36;padding-left:16px;border-left:1px solid rgba(61,225,255,.25);}
+  .sum .item .tx b{color:#fff;font-weight:800;}
+  .sum .signal{position:absolute;left:0;right:0;top:528px;height:58px;border-radius:14px;border:1px solid rgba(255,176,32,.55);
+    background:rgba(255,176,32,.1);display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:800;color:#FFE2B0;white-space:nowrap;box-sizing:border-box;}
+  .sum .signal b{color:var(--hot);}
+  .sum .askline{position:absolute;left:0;right:0;top:608px;text-align:center;font-size:22px;color:var(--dim);}
+  .sum .gen{position:absolute;left:0;right:0;top:660px;}
+  .panel{position:absolute;left:40px;top:1260px;width:1000px;height:308px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(14,116,144,.34),rgba(8,47,73,.62) 52%,rgba(6,20,34,.68));
+    outline:1px solid rgba(34,195,255,.55);box-shadow:0 10px 30px rgba(2,10,20,.5);padding:16px 22px;box-sizing:border-box;}
+  .panel .ln{height:46px;line-height:46px;font-size:32px;color:var(--body);white-space:nowrap;}
+  .panel .a{color:var(--acc);font-weight:700;}
+  .panel .w{color:#fff;font-weight:700;}
+  .ctrl{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;}
+  .ctrl button{background:#0B1B2A;color:var(--body);border:1px solid #1E4B6B;border-radius:8px;
+    padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;}
+  .ctrl button.act{background:#0E7490;color:#fff;border-color:#22C3FF;}
+  .ctrl .auto{margin-left:8px;color:var(--src);font-size:12px;}
+  body.capture{background:#000;}
+  body.capture .wrap{padding:0;gap:0;}
+  body.capture .meta,body.capture .ctrl{display:none;}
+  body.capture .stage{height:auto;display:block;}
+  body.capture .board{border-radius:0;transform:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta">
+    <b>preview — GPT-Live-1.2：全双工语音为何成巨头必争之地</b> ｜ 公告板 30.0s · 8 格 · 900 帧 ｜ 1080×1920 @30fps<br>
+    30.0s 结构：0–3.5s 官方演示 4 段实拍 ｜ 3.5–7.0s 时间线（12.16 谷歌 → 12.18 OpenAI）｜ 7.0–11.0s 全双工视频能力 ｜ 11.0–15.0s 官方评测 ｜ 15.0–19.0s 为什么巨头看重（分析）｜ 19.0–23.0s 落地与限制 ｜ 23.0–26.5s 接下来看什么 ｜ 26.5–30.0s 收尾总结<br>
+    信息按 OpenAI 官方发布博客（2026-12-18，美东）、Google 官方博客（2026-12-16）与官方演示视频整理；观点统一用「可能」，分析部分已标注非官方结论
+  </div>
+  <div class="stage">
+    <div class="board" id="board">
+      <div class="glow1"></div><div class="glow2"></div>
+      <div class="t0">OpenAI 发布 GPT-Live-1.2 全双工语音模型</div>
+      <div class="t1">能同时听、说、看，全双工视频来了</div>
+      <div class="t3">两天后，OpenAI 给<span class="a">全双工语音接上视频</span></div>
+      <div class="win">
+        <!-- 00 官方演示 4 段实拍（开场） -->
+        <div class="card demo" data-i="0">
+          <div class="dtitle">先看 4 段实拍：边听、边说、边看</div>
+          <div class="dsub">OpenAI 发布博客嵌入的演示视频（2026-12-18）</div>
+          <div class="grid">
+            <div class="cell"><img data-video="v0" src="assets/vid/v0/f0001.jpg" alt="OpenAI 官方演示动态画面：手机对准海湾，向 ChatGPT 提问窗外的景色"><div class="cap"><b>看海：对着海湾提问</b><span>手机对准海湾景色，边看边问</span></div></div>
+            <div class="cell"><img data-video="v1" src="assets/vid/v1/f0001.jpg" alt="OpenAI 官方演示动态画面：一边搅拌松饼面糊，一边听 ChatGPT 分步指导"><div class="cap"><b>做松饼：分步指导</b><span>边搅拌面糊，边听下一步怎么做</span></div></div>
+            <div class="cell"><img data-video="v2" src="assets/vid/v2/f0001.jpg" alt="OpenAI 官方演示动态画面：手机对准中文菜单，请 ChatGPT 翻译讲解"><div class="cap"><b>翻译：中文菜单</b><span>对着中文菜单，实时翻译讲解</span></div></div>
+            <div class="cell"><img data-video="v3" src="assets/vid/v3/f0001.jpg" alt="OpenAI 官方演示动态画面：Fin 的 AI 语音工程师谈用 GPT-Live-1.2 做客服"><div class="cap"><b>Fin：客服语音智能体</b><span>官方引用客户：用 GPT-Live-1.2 做客服</span></div></div>
+          </div>
+          <div class="gen">素材来源：openai.com（GPT-Live-1.2 发布博客）</div>
+        </div>
+        <!-- 01 时间线 -->
+        <div class="card tl" data-i="1">
+          <div class="row r1">
+            <div class="date"><b>12.16</b><small>Google</small></div>
+            <div class="desc"><b>发布 Gemini Live Duplex 1 全双工模型</b><span>首款全双工：能同时听、说、看，随时插话</span></div>
+          </div>
+          <div class="mid"><i></i><b>仅隔 2 天</b><i class="r"></i></div>
+          <div class="row r2">
+            <div class="date"><b>12.18</b><small>OpenAI</small></div>
+            <div class="desc"><b>发布 GPT-Live-1.2：原生全双工视频</b><span>ChatGPT 能边听、边说、边看；API 同步开放全双工视频</span></div>
+          </div>
+          <div class="note">OpenAI 官方公告未提「回应」，但评测表直接对比 Gemini Live Duplex 1</div>
+          <div class="flag">全双工语音赛道，两天内<span class="hot">贴身肉搏</span></div>
+          <div class="gen">素材来源：openai.com / blog.google（官方发布博客）</div>
+        </div>
+        <!-- 02 全双工视频能力 -->
+        <div class="card what" data-i="2">
+          <img class="shot" src="assets/card_what.jpg" alt="OpenAI 官方演示实拍：用户用手机摄像头对准正在装饰的蛋糕，与 ChatGPT 实时视频对话">
+          <div class="pull">ChatGPT 可以边听、边说、边看，<span class="a">同时进行</span></div>
+          <div class="box">
+            <div class="it">原生全双工视频：持续处理语音和摄像头画面<small>也能共享手机屏幕；摄像头只在开启实时视频时启用</small></div>
+            <div class="it">自己判断何时开口，复杂推理交给前沿模型<small>新增 speech_eagerness 参数，可调节接话的积极程度</small></div>
+            <div class="it">Plus / Pro / Business / Enterprise 默认可用<small>Free / Go 用 GPT-Live-1.2 Quip；API 同步开放全双工视频</small></div>
+          </div>
+          <div class="flag">从全双工音频，扩展到<span class="a">全双工视频</span></div>
+          <div class="gen">素材来源：openai.com（GPT-Live-1.2 发布博客）</div>
+        </div>
+        <!-- 03 官方评测 -->
+        <div class="card tech" data-i="3">
+          <div class="dtitle">官方评测：视频与语音基准多榜领先</div>
+          <div class="dsub">OpenAI 发布博客测试表（2026-12-18）；竞品分数来自其各自博客或论文</div>
+          <div class="grid">
+            <div class="cell"><h4>ProactiveVideoQA</h4><p>52.3%<small>与 Inkling 并列最高；Gemini Live Duplex 1 为 37.7%</small></p></div>
+            <div class="cell"><h4>AV-SpeakerBench</h4><p>80.0%<small>Gemini Live Duplex 1 为 54.4%</small></p></div>
+            <div class="cell"><h4>Full-Duplex-Bench 1.5</h4><p>94.0%<small>旁聊与背景人声；GPT-Live-1.1 为 60.0%</small></p></div>
+            <div class="cell"><h4>τ-Voice 2.0</h4><p>88.3%<small>多语言；GPT-Live-1.1 为 83.6%</small></p></div>
+          </div>
+          <div class="flag">官方称：视频 5 项中 4 项领先或持平，语音 5 项中 4 项领先</div>
+          <div class="gen">素材来源：openai.com（GPT-Live-1.2 发布博客）</div>
+        </div>
+        <!-- 04 为什么巨头看重（分析） -->
+        <div class="card tech" data-i="4">
+          <div class="dtitle">为什么巨头都看重全双工？</div>
+          <div class="dsub">四个角度：入口 · 在场 · 场景 · 生意（分析判断，非官方结论）</div>
+          <div class="grid">
+            <div class="cell"><h4>入口</h4><p>语音比打字门槛更低<small>手机、耳机、车机、家居，像打电话一样自然</small></p></div>
+            <div class="cell"><h4>在场</h4><p>从一问一答到实时在场<small>边听边说边看，还会主动开口提醒</small></p></div>
+            <div class="cell"><h4>场景</h4><p>大量屏幕外的任务可接入<small>维修、客服、教学、翻译、无障碍</small></p></div>
+            <div class="cell"><h4>生意</h4><p>持续在线的实时会话<small>API 已开放全双工视频；语音在前，推理在后</small></p></div>
+          </div>
+          <div class="flag">抢的可能不是一项功能，而是<span class="hot">下一代人机入口</span></div>
+          <div class="gen">分析判断，非官方结论 · 素材来源：openai.com / blog.google（官方发布博客）</div>
+        </div>
+        <!-- 05 落地与限制 -->
+        <div class="card tech" data-i="5">
+          <div class="dtitle">已经落地：客服、无障碍与日常排障</div>
+          <div class="dsub">OpenAI 发布博客披露的客户案例与官方说明（2026-12-18）</div>
+          <div class="grid">
+            <div class="cell"><h4>Fin</h4><p>回答可靠性约提升 20%<small>官方引用客户：语音幻觉减少约一个数量级</small></p></div>
+            <div class="cell"><h4>Be My Eyes</h4><p>实时视频指导盲人用户<small>用户用它化淡烟熏妆，并检查两边是否对称</small></p></div>
+            <div class="cell"><h4>屏幕共享</h4><p>iOS / Android 可共享手机屏幕<small>边看边讲：填车险单、熟悉一个新 App</small></p></div>
+            <div class="cell"><h4>官方提示的局限</h4><p>可能漏掉快速动作、看错小字<small>也可能误判你已经完成某一步</small></p></div>
+          </div>
+          <div class="flag">先用起来的是<span class="a">客服、无障碍和日常排障</span></div>
+          <div class="gen">素材来源：openai.com（GPT-Live-1.2 发布博客）</div>
+        </div>
+        <!-- 06 接下来看什么 -->
+        <div class="card tech" data-i="6">
+          <div class="dtitle">接下来看什么？四个观察点</div>
+          <div class="dsub">官方已披露信息 + 分析判断（非官方结论）</div>
+          <div class="grid">
+            <div class="cell"><h4>价格与计费</h4><p>发布博客未提价格与计费<small>官方页面未公布，后续看正式定价</small></p></div>
+            <div class="cell"><h4>隐私与权限</h4><p>摄像头只在开启实时视频时启用<small>官方称新增视频输入安全训练与红队测试</small></p></div>
+            <div class="cell"><h4>开发者接入</h4><p>API 已开放全双工视频<small>新增 speech_eagerness 参数；API 音色共 40 种</small></p></div>
+            <div class="cell"><h4>竞争节奏</h4><p>Gemini Live Duplex 1 刚发 2 天<small>接下来看各家怎么接招，落地速度是关键</small></p></div>
+          </div>
+          <div class="flag">贴身肉搏才刚开始，接下来看<span class="hot">落地与定价</span></div>
+          <div class="gen">分析判断，非官方结论 · 素材来源：openai.com / blog.google（官方发布博客）</div>
+        </div>
+        <!-- 07 收尾总结 -->
+        <div class="card sum" data-i="7">
+          <div class="qbox">
+            <div class="ql"><span class="a">全双工 + 实时视频</span>的语音赛道进入贴身肉搏</div>
+          </div>
+          <div class="bigq">从语音助手，到<span class="a">实时在线的入口</span></div>
+          <div class="items">
+            <div class="item"><div class="tag">这次发了什么<small>2026-12-18</small></div><div class="tx"><b>GPT-Live-1.2</b>：原生全双工视频，ChatGPT 里边听、边说、边看；新增 15 种语音，共 41 种音色 / 11 种语言</div></div>
+            <div class="item"><div class="tag">时间点<small>仅隔 2 天</small></div><div class="tx">谷歌 12-16 发 <b>Gemini Live Duplex 1</b>，OpenAI 12-18 发 1.2；官方公告未提「回应」，但评测表直接对比 Duplex 1</div></div>
+            <div class="item"><div class="tag">还在早期<small>官方说明</small></div><div class="tx">实时视频的隐私与安全、漏动作 / 看错小字 / 误判进度等局限，仍需继续验证</div></div>
+          </div>
+          <div class="signal">抢的可能不是一项功能，而是<b>下一代人机入口</b></div>
+          <div class="askline">你怎么看全双工语音？欢迎在评论区聊聊。</div>
+          <div class="gen">素材来源：openai.com / blog.google（官方发布博客）</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ln">仅隔 <span class="w">2 天</span>，OpenAI 发布 <span class="a">GPT-Live-1.2</span> 语音模型。</div>
+        <div class="ln">原生全双工视频：边听、边说、边看，同时进行。</div>
+        <div class="ln">Plus、Pro、Business、Enterprise 默认可用，API 同步开放。</div>
+        <div class="ln">官方评测：AV-SpeakerBench 80%，Duplex 1 为 54.4%。</div>
+        <div class="ln">可能抢的是下一代入口：手机、耳机、车机、家居都能接。</div>
+        <div class="ln">全双工语音，你最想用它做什么？欢迎在评论区聊聊。</div>
+      </div>
+    </div>
+  </div>
+  <div class="ctrl" id="ctrl">
+    <button>01 官方演示</button><button>02 时间线</button><button>03 全双工视频</button><button>04 官方评测</button><button>05 为什么看重</button><button>06 落地与限制</button><button>07 接下来看什么</button><button>08 收尾总结</button>
+    <span class="auto">8 格 · 3.5/3.5/4.0/4.0/4.0/4.0/3.5/3.5s 自动轮播</span>
+  </div>
+</div>
+<script>
+  const CFG=window.__WX_CONFIG||{};
+  const DUR=CFG.durations_ms||[3500,3500,4000,4000,4000,4000,3500,3500];
+  const VFPS={},VID={};
+  {const vs=CFG.videos||{v0:40,v1:40,v2:40,v3:40};
+   for(const k in vs){if(typeof vs[k]==='number'){VID[k]=vs[k];}else{VID[k]=vs[k].frames;if(vs[k].fps)VFPS[k]=vs[k].fps;}}}
+  const FR=CFG.frame_fps||10;
+  const cards=[...document.querySelectorAll('.card')];
+  const btns=[...document.querySelectorAll('#ctrl button')];
+  let cur=0,timer=null,t0=0;
+  function fsrc(v,f){return 'assets/vid/'+v+'/f'+('000'+(f+1)).slice(-4)+'.jpg';}
+  function setVid(c,tms){
+    c.querySelectorAll('[data-video]').forEach(im=>{
+      const n=VID[im.dataset.video];
+      const fps=VFPS[im.dataset.video]||FR;
+      const f=Math.min(n-1,Math.max(0,Math.floor((tms||0)/1000*fps)));
+      if(im.dataset.f!==String(f)){im.src=fsrc(im.dataset.video,f);im.dataset.f=String(f);}
+    });
+  }
+  (function preload(){
+    for(const v in VID){for(let f=0;f<VID[v];f++){const im=new Image();im.src=fsrc(v,f);}}
+  })();
+  function show(i){
+    cards.forEach((c,k)=>{c.classList.toggle('on',k===i);
+      if(k!==i){c.style.animation='';c.style.opacity='';c.style.transform='';c.style.filter='';}});
+    btns.forEach((b,k)=>b.classList.toggle('act',k===i));
+    cur=i;t0=performance.now();
+    setVid(cards[i],0);
+  }
+  function next(){show((cur+1)%cards.length);}
+  function play(){clearInterval(timer);timer=setInterval(next,DUR[cur]);}
+  btns.forEach((b,i)=>{b.onclick=()=>{show(i);play();};});
+  window.__cap=function(i,p,tms){
+    cards.forEach((c,k)=>{c.classList.toggle('on',k===i);c.style.animation='none';});
+    const c=cards[i];
+    if(p>=0.999){c.style.opacity='1';c.style.transform='none';c.style.filter='none';}
+    else{c.style.opacity=String(p);
+      c.style.transform='translateY('+(40*(1-p))+'px)';
+      c.style.filter='blur('+(12*(1-p)).toFixed(2)+'px)';}
+    c.dataset.tms=String(tms||0);
+    setVid(c,tms||0);
+  };
+  window.__vidReady=function(i){
+    const c=cards[i];
+    const ims=[...c.querySelectorAll('[data-video]')];
+    if(!ims.length)return true;
+    const t=Number(c.dataset.tms||0);
+    for(const im of ims){
+      const n=VID[im.dataset.video];
+      const fps=VFPS[im.dataset.video]||FR;
+      const f=Math.min(n-1,Math.max(0,Math.floor(t/1000*fps)));
+      if(!(im.complete&&im.naturalWidth>0&&im.dataset.f===String(f)))return false;
+    }
+    return true;
+  };
+  function tick(){
+    if(!CAP){
+      const c=cards[cur];
+      if(c&&c.querySelector('[data-video]')){setVid(c,performance.now()-t0);}
+    }
+    requestAnimationFrame(tick);
+  }
+  const CAP=new URLSearchParams(location.search).has('capture');
+  if(CAP){
+    document.body.classList.add('capture');
+    show(0);
+  }else{
+    function fit(){
+      const st=document.querySelector('.stage');
+      const s=Math.min(1,(st.clientHeight-8)/1920,(innerWidth-32)/1080);
+      document.getElementById('board').style.transform='scale('+s+')';
+      st.style.height=(1920*s+8)+'px';
+    }
+    addEventListener('resize',fit);fit();play();requestAnimationFrame(tick);
+  }
+</script>
+</body>
+</html>
