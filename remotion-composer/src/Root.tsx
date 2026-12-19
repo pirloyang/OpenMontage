@@ -16,6 +16,11 @@ import { ProductReveal, ProductRevealProps } from "./components/ProductReveal";
 import { CaptionOverlay, WordCaption } from "./components/CaptionOverlay";
 import { CollageBurst, CollageBurstProps } from "./CollageBurst";
 import { LyricOverlay, LyricOverlayProps, calculateLyricOverlayMetadata } from "./LyricOverlay";
+import {
+  ScienceExplainer,
+  ScienceExplainerProps,
+  calculateScienceMetadata,
+} from "./ScienceExplainer";
 
 // ---------------------------------------------------------------------------
 // Theme System — prevents every video from looking like dark fintech
@@ -332,6 +337,23 @@ export const Root: React.FC = () => {
           overlay: true,
         } as EndTagProps}
       />
+      <Composition
+        id="ScienceExplainer"
+        component={ScienceExplainer}
+        // 9:16 科普口播短视频；实际时长由 --props 的 durationSeconds 经 calculateMetadata 决定。
+        durationInFrames={1350}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          durationSeconds: 45,
+          titleLines: ["GPT-6.3 Astra 实测", "全网刷屏的多模态能力"],
+          cards: [],
+          captions: [],
+        } as ScienceExplainerProps}
+        calculateMetadata={calculateScienceMetadata}
+      />
+
     </>
   );
 };
